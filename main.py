@@ -10,6 +10,11 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = 'super_secret_water_key'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///water_app.db'
 
+import os
+basedir = os.path.abspath(os.path.dirname(__file__))
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'water_app.db')
+
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
 login_manager = LoginManager(app)
@@ -144,4 +149,5 @@ with app.app_context():
     db.create_all()
 
 if __name__ == '__main__':
+
     app.run(debug=True, port=5000)
