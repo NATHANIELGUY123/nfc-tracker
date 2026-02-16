@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - NFC Tracker</title>
+    <style>body { font-family: Arial; padding: 20px; }</style>
+</head>
+<body>
+    <h2>Login</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color: red;">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Username:</label><br>
+        <input type="text" name="username" placeholder="Username" required><br><br>
+        
+        <label>Password:</label><br>
+        <input type="password" name="password" placeholder="Password" required><br><br>
+        
+        <button type="submit">Login</button>
+    </form>
+    
+    <br>
+    <p>Don't have an account? <a href="/register" style="color: blue; text-decoration: underline;">Create one here</a>.</p>
+</body>
+</html>

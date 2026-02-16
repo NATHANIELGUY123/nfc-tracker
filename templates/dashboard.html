@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - NFC Tracker</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .card { padding: 20px; border-radius: 10px; width: 300px; margin-bottom: 15px; }
+        .today { background: #e0f7fa; }
+        .weekly { background: #e8f5e9; }
+        .instructions { background: #f0f0f0; padding: 15px; border-radius: 8px; width: 310px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; width: 340px; align-items: center;">
+        <h2>Welcome, {{ current_user.username }}!</h2>
+        <a href="/logout" style="color: #d32f2f; text-decoration: none; font-weight: bold;">Logout</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color: green; font-weight: bold; padding-left: 20px;">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <div class="instructions">
+        <strong>Your Unique Account #:</strong> <span style="font-size: 18px; color: #d32f2f;">{{ current_user.account_number }}</span><br>
+        
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ccc;">
+            <form action="/update_amount" method="POST">
+                <label><strong>My Bottle Size (ml):</strong></label><br>
+                <input type="number" name="amount" value="{{ current_user.default_amount }}" style="width: 80px; padding: 5px; margin-top: 5px;" required>
+                <button type="submit" style="padding: 5px 10px;">Save</button>
+            </form>
+        </div>
+
+        <div style="font-size: 13px; color: #333; margin-top: 15px; line-height: 1.5;">
+            <i>Program your NFC tag to:</i><br>
+            <b style="color: black; word-wrap: break-word;">https://nfc-tracker.onrender.com/scan/{{ current_user.account_number }}</b><br>
+        </div>
+    </div>
+
+    <div class="card today">
+        <h3 style="margin-top: 0;">Today's Intake: {{ today_total }} ml</h3>
+        <p style="font-size: 12px; color: gray; margin-bottom: 0;"><i>(Resets automatically at midnight)</i></p>
+    </div>
+
+    <div class="card weekly">
+        <h3 style="margin: 0;">7-Day History: {{ weekly_total }} ml</h3>
+    </div>
+
+    <h4>Today's Scan History</h4>
+    <ul style="max-width: 320px;">
+        {% for log in logs %}
+            <li style="margin-bottom: 5px;"><strong>{{ log.amount }}ml</strong> logged at {{ log.timestamp.strftime('%H:%M') }}</li>
+        {% else %}
+            <li style="color: gray;">No water logged today yet. Tap your tag to start drinking!</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
